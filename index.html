@@ -920,6 +920,25 @@ nav {
     position: relative;
     clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
 }
+/* Иконки проектов — линейные SVG в акцентном цвете (вместо эмодзи) */
+.project-icon svg {
+    width: 30px; height: 30px;
+    fill: none;
+    stroke: #ffb000;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    filter: drop-shadow(0 0 6px rgba(255, 176, 0, .35));
+    transition: filter .4s ease, transform .4s ease;
+}
+.project-icon svg .solid {
+    fill: #ffb000;
+    stroke: none;
+}
+.project-card:hover .project-icon svg {
+    filter: drop-shadow(0 0 10px rgba(255, 176, 0, .6));
+    transform: scale(1.06);
+}
 .project-status {
     display: inline-block;
     padding: 5px 12px;
@@ -1323,7 +1342,7 @@ footer .heart { color: #c8102e; text-shadow: 0 0 8px #c8102e; }
         <div class="projects-grid">
 
             <div class="project-card reveal reveal-delay-1" data-rune="ᛊ">
-                <div class="project-icon">📒</div>
+                <div class="project-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-15a1 1 0 0 1 1-1Z"/><path d="M9 8.5h6M9 12h6M9 15.5h3"/></svg></div>
                 <span class="project-status commercial">commercial</span>
                 <h4>ILB</h4>
                 <p>Полноценная локальная программа учёта продаж, склада и финансов. Простая альтернатива 1С для кофеен, магазинов и самозанятых. Работает без интернета, с системой лицензирования и оплатой через ЮKassa.</p>
@@ -1334,7 +1353,7 @@ footer .heart { color: #c8102e; text-shadow: 0 0 8px #c8102e; }
             </div>
 
             <div class="project-card reveal reveal-delay-2" data-rune="ᛟ">
-                <div class="project-icon">◈</div>
+                <div class="project-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3.5l1.6 4.1 4.1 1.6-4.1 1.6-1.6 4.1-1.6-4.1L4.8 9.2l4.1-1.6 1.6-4.1Z"/><path d="M17.6 14.4l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2Z"/></svg></div>
                 <span class="project-status ready">open source · mit</span>
                 <h4>Фитц</h4>
                 <p>Настольный ИИ-ассистент на PyQt6 с анимированным персонажем Haru (Live2D). Понимает голосовые и текстовые команды, управляет системой Linux, ведёт память и умеет смотреть на экран.</p>
@@ -1345,7 +1364,7 @@ footer .heart { color: #c8102e; text-shadow: 0 0 8px #c8102e; }
             </div>
 
             <div class="project-card reveal reveal-delay-1" data-rune="ᛊ">
-                <div class="project-icon">🛡️</div>
+                <div class="project-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5.4c0 4.2-2.8 7.7-7 9.6-4.2-1.9-7-5.4-7-9.6V6l7-3Z"/><path d="M12 11.2v3.3"/><circle class="solid" cx="12" cy="9.3" r="1.2"/></svg></div>
                 <span class="project-status ready">ready</span>
                 <h4>Anti-Theft</h4>
                 <p>Система защиты от удалённого доступа: отслеживает подключения, блокирует подозрительные IP, ведёт логирование. Реагирует на вторжения в реальном времени.</p>
@@ -1356,7 +1375,7 @@ footer .heart { color: #c8102e; text-shadow: 0 0 8px #c8102e; }
             </div>
 
             <div class="project-card reveal reveal-delay-2" data-rune="ᛞ">
-                <div class="project-icon">💾</div>
+                <div class="project-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg></div>
                 <span class="project-status ready">ready</span>
                 <h4>BIOS Backup</h4>
                 <p>Утилита для резервной копии BIOS перед обновлением: определяет модель устройства, проверяет питание и сохраняет бэкап. Адаптирована под разные модели.</p>
@@ -1367,7 +1386,7 @@ footer .heart { color: #c8102e; text-shadow: 0 0 8px #c8102e; }
             </div>
 
             <div class="project-card reveal reveal-delay-1" data-rune="ᚨ">
-                <div class="project-icon">🕵️</div>
+                <div class="project-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.2"/><path d="M12 12l6.4-6.4"/><circle class="solid" cx="12" cy="12" r="1"/></svg></div>
                 <span class="project-status ready">open source · mit</span>
                 <h4>Aether Sentinel Web</h4>
                 <p>Веб-сканер локальной сети (бета): находит устройства, порты и уязвимости, ведёт историю сканов и присылает уведомления в Telegram. Отчёты в JSON/HTML/XLSX/PDF, авто-сканирование по расписанию.</p>
@@ -1378,7 +1397,7 @@ footer .heart { color: #c8102e; text-shadow: 0 0 8px #c8102e; }
             </div>
 
             <div class="project-card reveal reveal-delay-2" data-rune="ᚹ">
-                <div class="project-icon">👻</div>
+                <div class="project-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20.5V11a7 7 0 0 1 14 0v9.5l-2.3-1.6-2.4 1.6-2.3-1.6-2.4 1.6L7.3 18.9 5 20.5Z"/><circle class="solid" cx="9.6" cy="10.6" r="1"/><circle class="solid" cx="14.4" cy="10.6" r="1"/></svg></div>
                 <span class="project-status dev">in development</span>
                 <h4>Ghost Browser</h4>
                 <p>Анонимный браузер со встроенным Tor: история, кэш и куки уничтожаются автоматически. Полная приватность в одном клике.</p>
