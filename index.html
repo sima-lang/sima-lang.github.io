@@ -982,6 +982,33 @@ nav {
     flex: 1;
     line-height: 1.7;
 }
+.project-shot {
+    display: block;
+    margin: 0 0 22px;
+    border: 1px solid rgba(200, 16, 46, .28);
+    background: #0b0b10;
+    overflow: hidden;
+    position: relative;
+    clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+}
+.project-shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: saturate(.96) contrast(1.02);
+    transition: transform .6s cubic-bezier(.2,.8,.2,1), filter .4s;
+}
+.project-shot:hover img {
+    transform: scale(1.03);
+    filter: saturate(1.06) contrast(1.06);
+}
+.project-shot::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    box-shadow: inset 0 0 40px rgba(0, 0, 0, .55);
+    pointer-events: none;
+}
 .project-stack {
     display: flex;
     flex-wrap: wrap;
@@ -1198,7 +1225,7 @@ footer .heart { color: #c8102e; text-shadow: 0 0 8px #c8102e; }
         <div class="about-grid">
             <div class="about-text reveal reveal-delay-1">
                 <p>Интересуюсь тем, <strong>как устроены технологии</strong>. Безопасность, автоматизация, ИИ и железо — мои основные направления.</p>
-                <p>Создаю инструменты, которые решают реальные задачи. Разработал <strong>коммерческий продукт ILB</strong> — систему учёта для малого бизнеса, которая сейчас продаётся на Авито как простая альтернатива 1С.</p>
+                <p>Создаю инструменты, которые решают реальные задачи. Разработал <strong>коммерческий продукт ASB</strong> — систему учёта для малого бизнеса: продажи, склад, касса и фискальные чеки. Простая альтернатива 1С, продаётся как готовое решение для кофеен, магазинов и самозанятых.</p>
                 <p>Параллельно делаю <strong>хардкорный рогалик PURGATORY</strong> в духе Dark Souls и Brotato — мрачный pixel-art про рыцаря в Чистилище.</p>
                 <span class="accent">// ИИ использую как ускоритель. Архитектура, логика и результат — мои.</span>
             </div>
@@ -1345,11 +1372,20 @@ footer .heart { color: #c8102e; text-shadow: 0 0 8px #c8102e; }
                 <div class="project-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-15a1 1 0 0 1 1-1Z"/><path d="M9 8.5h6M9 12h6M9 15.5h3"/></svg></div>
                 <span class="project-status commercial">commercial</span>
                 <h4>ASB</h4>
-                <p>Полноценная локальная программа учёта продаж, склада и финансов. Простая альтернатива 1С для кофеен, магазинов и самозанятых. Работает без интернета, с системой лицензирования и оплатой через ЮKassa.</p>
+                <p>Локальная система учёта для кофеен, магазинов и самозанятых — простая альтернатива 1С.
+                   Продажи в один клик со сканером штрихкода, склад и закупки, касса, расчётный счёт и терминал,
+                   фискальные чеки в ОФД через АТОЛ Онлайн и ЮKassa. Жёсткие роли: продавец видит только продажи,
+                   а отмена заказа, цены и настройки — у директора. Журнал регистрации неизменяем, база — SQLite в режиме WAL
+                   с ежедневными бэкапами и проверкой целостности при старте. Работает без интернета;
+                   лицензия — офлайн-ключ с подписью Ed25519.</p>
+                <a class="project-shot" href="https://github.com/aether-st/ASB" target="_blank" rel="noopener" aria-label="ASB — экран «Сегодня»">
+                    <img src="assets/asb-dashboard.png" alt="ASB: выручка и прибыль за сегодня, заканчивающиеся товары, новые заказы" loading="lazy">
+                </a>
                 <div class="project-stack">
-                    <span>Python</span><span>Flask</span><span>SQLAlchemy</span><span>SQLite</span><span>ЮKassa</span>
+                    <span>Python</span><span>Flask</span><span>SQLAlchemy</span><span>SQLite WAL</span><span>АТОЛ Онлайн</span><span>ЮKassa</span><span>Ed25519</span>
                 </div>
                 <a href="https://github.com/aether-st/ASB" target="_blank" class="project-link">Открыть гримуар</a>
+                <a href="https://github.com/aether-st/ASB/releases/latest" target="_blank" rel="noopener" class="project-link">Скачать сборку</a>
             </div>
 
             <div class="project-card reveal reveal-delay-2" data-rune="ᛟ">
